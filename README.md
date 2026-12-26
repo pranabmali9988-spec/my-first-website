@@ -58,3 +58,13 @@ The website uses remote Unsplash image URLs for illustrative crop photography. R
 The site loads GSAP 3.13 and ScrollTrigger from jsDelivr for a sequenced hero entrance, gentle tomato-plant movement, one-time scroll reveals and small category-card hover feedback. The implementation uses GSAP timelines, tweens, stagger and ScrollTrigger patterns from the supplied **GSAP 3 Cheat Sheet** (page 1). It respects the visitor's reduced-motion preference and falls back to the existing IntersectionObserver reveal when GSAP is unavailable. GSAP is loaded from a CDN, so an internet connection is needed for the enhanced motion; the page content remains available without it.
 
 - 2026-12-26: Added GSAP-powered hero, plant, scroll and hover animations with reduced-motion handling and a fallback.
+
+
+## Expanded storytelling and motion update
+
+- Added a three-slide, visitor-controlled farm journal with accessible previous/next and direct slide controls.
+- Added a four-part farming approach section covering soil observation, seasonal planning, water management and learning from field notes.
+- Added an FAQ covering produce listings, crop-guide limitations, fertiliser guidance, editable prices and contact placeholders.
+- Expanded navigation and added responsive layouts for the new sections.
+- Added GSAP transitions for the journal slides and scroll-triggered reveals for the new content. The reduced-motion preference remains respected.
+- Educational copy is general guidance, not a claim about the farm's specific practices or a substitute for local agricultural advice.
