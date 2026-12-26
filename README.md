@@ -51,3 +51,10 @@ The website uses remote Unsplash image URLs for illustrative crop photography. R
 ## Latest update
 
 - 2026-11-28: Made the farm name the main homepage headline, refreshed the hero layout, added responsive crop-learning cards for tomato, cucumber, maize and rice, added gentle scroll-reveal and hover motion with reduced-motion support, and linked Nepal agricultural reference sources.
+
+
+## GSAP motion update
+
+The site loads GSAP 3.13 and ScrollTrigger from jsDelivr for a sequenced hero entrance, gentle tomato-plant movement, one-time scroll reveals and small category-card hover feedback. The implementation uses GSAP timelines, tweens, stagger and ScrollTrigger patterns from the supplied **GSAP 3 Cheat Sheet** (page 1). It respects the visitor's reduced-motion preference and falls back to the existing IntersectionObserver reveal when GSAP is unavailable. GSAP is loaded from a CDN, so an internet connection is needed for the enhanced motion; the page content remains available without it.
+
+- 2026-12-26: Added GSAP-powered hero, plant, scroll and hover animations with reduced-motion handling and a fallback.
