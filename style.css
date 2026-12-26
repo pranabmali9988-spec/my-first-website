@@ -942,3 +942,12 @@ h2 { font-size: clamp(38px, 4.8vw, 58px); }
   .reveal { opacity: 1; transform: none; transition: none; }
   .crop-guide-card, .button-light { transition: none; }
 }
+
+
+/* GSAP motion polish: keep transforms smooth and the plant pivot stable. */
+.growth-plant-static svg { overflow: visible; }
+.plant-leaf, .tomato-fruit { transform-box: fill-box; }
+.category-card { will-change: transform; }
+@media (prefers-reduced-motion: reduce) {
+  .category-card { will-change: auto; }
+}
