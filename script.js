@@ -306,3 +306,50 @@ if (window.gsap && !reduceMotion) {
 } else {
   revealItems.forEach((item) => item.classList.add("is-visible"));
 }
+
+
+// Accessible three-slide farm journal. Visitors control the pace themselves.
+const journalSlides = Array.from(document.querySelectorAll(".journal-slide"));
+const journalDots = Array.from(document.querySelectorAll(".journal-dot"));
+const journalCurrent = document.querySelector("#journal-current");
+let activeJournalSlide = 0;
+function showJournalSlide(index) {
+  if (!journalSlides.length) return;
+  activeJournalSlide = (index + journalSlides.length) % journalSlides.length;
+  journalSlides.forEach((slide, i) => {
+    const active = i === activeJournalSlide;
+    slide.hidden = !active;
+    slide.classList.toggle("is-active", active);
+  });
+  journalDots.forEach((dot, i) => {
+    const active = i === activeJournalSlide;
+    dot.classList.toggle("is-active", active);
+    dot.setAttribute("aria-pressed", String(active));
+  });
+  if (journalCurrent) journalCurrent.textContent = String(activeJournalSlide + 1).padStart(2, "0");
+  const activeSlide = journalSlides[activeJournalSlide];
+  if (window.gsap && !reduceMotion) {
+    gsap.fromTo(activeSlide.querySelector("img"), { scale: 1.035, autoAlpha: 0.7 }, { scale: 1, autoAlpha: 1, duration: 0.65, ease: "power2.out" });
+    gsap.fromTo(activeSlide.querySelector(".journal-slide-copy"), { y: 18, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.55, ease: "power2.out", delay: 0.08 });
+  }
+}
+document.querySelector("#journal-prev")?.addEventListener("click", () => showJournalSlide(activeJournalSlide - 1));
+document.querySelector("#journal-next")?.addEventListener("click", () => showJournalSlide(activeJournalSlide + 1));
+journalDots.forEach(dot => dot.addEventListener("click", () => showJournalSlide(Number(dot.dataset.go))));
+if (journalSlides.length) showJournalSlide(0);
+
+// Animate new editorial sections when they enter the viewport.
+if (window.gsap && !reduceMotion) {
+  gsap.from(".approach-card", {
+    y: 30, autoAlpha: 0, duration: 0.7, stagger: 0.12, ease: "power2.out",
+    scrollTrigger: { trigger: ".approach-grid", start: "top 85%", once: true }
+  });
+  gsap.from(".faq-list details", {
+    x: 22, autoAlpha: 0, duration: 0.55, stagger: 0.09, ease: "power2.out",
+    scrollTrigger: { trigger: ".faq-list", start: "top 88%", once: true }
+  });
+  gsap.from(".journal-stage", {
+    y: 28, autoAlpha: 0, duration: 0.8, ease: "power2.out",
+    scrollTrigger: { trigger: ".journal-stage", start: "top 85%", once: true }
+  });
+}
