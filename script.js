@@ -230,9 +230,70 @@ detailsItems?.addEventListener("wheel", (event) => {
 window.addEventListener("resize", updateSliderButtons);
 
 
-// Reveal crop guide cards as they enter view; keep content visible without observer support.
+// Motion system: GSAP timelines and ScrollTrigger, with a no-library fallback.
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const revealItems = document.querySelectorAll(".reveal");
-if ("IntersectionObserver" in window) {
+
+if (window.gsap && !reduceMotion) {
+  gsap.registerPlugin(ScrollTrigger);
+
+  // A short, sequenced entrance for the homepage hero.
+  const heroTimeline = gsap.timeline({ defaults: { ease: "power3.out" } });
+  heroTimeline
+    .from(".hero .eyebrow", { y: 18, autoAlpha: 0, duration: 0.55 })
+    .from(".hero-brand-title span", { y: 54, autoAlpha: 0, duration: 0.75, stagger: 0.13 }, "-=0.25")
+    .from(".hero-subtitle, .hero-copy, .hero .button", { y: 18, autoAlpha: 0, duration: 0.5, stagger: 0.1 }, "-=0.32")
+    .from(".growth-plant-static", { y: 24, scale: 0.92, autoAlpha: 0, duration: 0.85 }, "-=0.55")
+    .from(".hero-note", { y: 10, autoAlpha: 0, duration: 0.4 }, "-=0.45");
+
+  // Subtle plant movement: small leaf sway and a gentle fruit pulse.
+  gsap.to(".plant-leaf", {
+    rotation: 3,
+    transformOrigin: "bottom center",
+    duration: 2.8,
+    ease: "sine.inOut",
+    yoyo: true,
+    repeat: -1,
+    stagger: 0.25
+  });
+  gsap.to(".tomato-fruit", {
+    scale: 1.035,
+    transformOrigin: "center center",
+    duration: 2.2,
+    ease: "sine.inOut",
+    yoyo: true,
+    repeat: -1
+  });
+
+  // Reveal content once as each section enters the viewport.
+  revealItems.forEach((item) => {
+    gsap.fromTo(item,
+      { y: 28, autoAlpha: 0 },
+      {
+        y: 0,
+        autoAlpha: 1,
+        duration: 0.75,
+        ease: "power2.out",
+        scrollTrigger: { trigger: item, start: "top 88%", once: true }
+      }
+    );
+  });
+
+  gsap.from(".growth-step", {
+    y: 22,
+    autoAlpha: 0,
+    duration: 0.65,
+    stagger: 0.16,
+    ease: "power2.out",
+    scrollTrigger: { trigger: ".growth-steps", start: "top 85%", once: true }
+  });
+
+  // Lightweight interactive feedback for produce category cards.
+  document.querySelectorAll(".category-card").forEach((card) => {
+    card.addEventListener("pointerenter", () => gsap.to(card, { y: -5, duration: 0.22, ease: "power2.out" }));
+    card.addEventListener("pointerleave", () => gsap.to(card, { y: 0, duration: 0.28, ease: "power2.out" }));
+  });
+} else if ("IntersectionObserver" in window && !reduceMotion) {
   const revealObserver = new IntersectionObserver((entries, observer) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
